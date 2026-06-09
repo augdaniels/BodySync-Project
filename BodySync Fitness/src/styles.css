@@ -1,0 +1,201 @@
+
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * BodySync — Dark theme on Material 3 token system.
+ */
+
+@theme inline {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+
+  --breakpoint-sm: 600px;
+  --breakpoint-md: 905px;
+  --breakpoint-lg: 1200px;
+  --breakpoint-xl: 1440px;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 28px;
+  --radius-pill: 100px;
+
+  --color-background: var(--md-surface);
+  --color-foreground: var(--md-on-surface);
+  --color-card: var(--md-surface-variant);
+  --color-card-foreground: var(--md-on-surface);
+  --color-popover: var(--md-surface-variant);
+  --color-popover-foreground: var(--md-on-surface);
+  --color-primary: var(--md-secondary);
+  --color-primary-foreground: var(--md-on-secondary);
+  --color-secondary: var(--md-outline);
+  --color-secondary-foreground: var(--md-on-surface-variant);
+  --color-muted: var(--md-outline);
+  --color-muted-foreground: var(--md-on-surface-variant);
+  --color-accent: var(--md-primary);
+  --color-accent-foreground: var(--md-on-primary);
+  --color-accent-faint: var(--md-primary-container);
+  --color-destructive: var(--md-error);
+  --color-destructive-foreground: var(--md-on-error);
+  --color-border: var(--md-outline);
+  --color-input: var(--md-outline);
+  --color-ring: var(--md-primary);
+  --color-text-secondary: var(--md-on-surface-variant);
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-hover: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
+:root {
+  --radius: 0.625rem;
+
+  /* === BodySync dark palette === */
+  --bg-base:        #0A0A0A;
+  --bg-surface:     #141414;
+  --bg-surface-2:   #1E1E1E;
+  --bg-surface-3:   #272727;
+
+  --primary:        #8A9E6A;
+  --primary-light:  #A8BC87;
+  --primary-dark:   #6B7D52;
+  --primary-faint:  #1A2214;
+  --on-primary:     #0A0A0A;
+
+  --cream:          #EDE5CC;
+  --cream-muted:    #B8B09A;
+
+  --text-primary:   #EDE5CC;
+  --text-secondary: #8A8070;
+  --text-disabled:  #4A4440;
+
+  --border:         #2A2A2A;
+  --border-light:   #333333;
+
+  --error:          #CF6679;
+  --error-surface:  #2A1219;
+
+  /* === Material 3 tokens mapped to dark palette === */
+  --md-primary: #8A9E6A;
+  --md-on-primary: #0A0A0A;
+  --md-primary-container: #1A2214;
+  --md-on-primary-container: #A8BC87;
+
+  --md-secondary: #0D0D0D;
+  --md-on-secondary: #EDE5CC;
+  --md-secondary-container: #1A2214;
+  --md-on-secondary-container: #A8BC87;
+
+  --md-surface: #0A0A0A;
+  --md-surface-variant: #141414;
+  --md-on-surface: #EDE5CC;
+  --md-on-surface-variant: #8A8070;
+  --md-outline: #2A2A2A;
+  --md-outline-variant: #333333;
+
+  --md-error: #CF6679;
+  --md-on-error: #0A0A0A;
+  --md-error-container: #2A1219;
+
+  --md-elevation-1: rgba(0, 0, 0, 0.4);
+  --md-elevation-2: rgba(0, 0, 0, 0.5);
+  --md-elevation-3: rgba(0, 0, 0, 0.6);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #0A0A0A;
+    color: #EDE5CC;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #2A2A2A; border-radius: 2px; }
+}
+
+/* === M3 Type Scale === */
+.md-display-large   { font-size: 57px; line-height: 64px; font-weight: 400; letter-spacing: -0.02em; }
+.md-display-medium  { font-size: 45px; line-height: 52px; font-weight: 400; }
+.md-display-small   { font-size: 36px; line-height: 44px; font-weight: 400; }
+.md-headline-large  { font-size: 32px; line-height: 40px; font-weight: 600; }
+.md-headline-medium { font-size: 28px; line-height: 36px; font-weight: 600; }
+.md-headline-small  { font-size: 24px; line-height: 32px; font-weight: 600; }
+.md-title-large     { font-size: 22px; line-height: 28px; font-weight: 700; }
+.md-title-medium    { font-size: 16px; line-height: 24px; font-weight: 600; }
+.md-title-small     { font-size: 14px; line-height: 20px; font-weight: 600; }
+.md-body-large      { font-size: 16px; line-height: 24px; font-weight: 400; }
+.md-body-medium     { font-size: 14px; line-height: 20px; font-weight: 400; }
+.md-body-small      { font-size: 12px; line-height: 16px; font-weight: 400; }
+.md-label-large     { font-size: 14px; line-height: 20px; font-weight: 600; }
+.md-label-medium    { font-size: 12px; line-height: 16px; font-weight: 500; }
+.md-label-small     { font-size: 11px; line-height: 16px; font-weight: 500; }
+
+/* === M3 Motion === */
+@keyframes md-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes md-scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes md-sheet-up {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+.md-page-enter { animation: md-fade-up 250ms ease-out both; }
+.md-modal-enter { animation: md-scale-in 300ms ease-out both; }
+.md-sheet-enter { animation: md-sheet-up 280ms cubic-bezier(0.2, 0, 0, 1) both; }
+
+.md-transition { transition: all 200ms ease-in-out; }
+
+/* === M3 State Layers === */
+.md-state-layer { position: relative; isolation: isolate; }
+.md-state-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease-in-out;
+}
+.md-state-layer:hover::after { opacity: 0.08; }
+.md-state-layer:active::after { opacity: 0.12; }
+.md-state-layer:active { transform: scale(0.98); transition: transform 100ms ease-out; }
+
+/* Toast slide-in */
+@keyframes bs-toast-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.bs-toast { animation: bs-toast-in 0.25s ease-out; }
+
+/* Spinner */
+@keyframes bs-spin { to { transform: rotate(360deg); } }
+.bs-spinner {
+  width: 56px;
+  height: 56px;
+  border: 4px solid rgba(255, 255, 255, 0.15);
+  border-top-color: #8A9E6A;
+  border-radius: 50%;
+  animation: bs-spin 0.9s linear infinite;
+}

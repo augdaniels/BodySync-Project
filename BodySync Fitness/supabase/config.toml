@@ -1,0 +1,10 @@
+project_id = "mjzstungxylxylskotiu"
+
+[functions.gerar-refeicao]
+verify_jwt = true
+
+[functions.popular-gifs]
+verify_jwt = false
+
+[functions.admin-reset-users]
+verify_jwt = false
